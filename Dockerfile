@@ -13,7 +13,8 @@ RUN python -m pytest -q
 
 # Stage 3: the final image (no tests, no root user)
 FROM base AS runtime
-RUN useradd --uid 10001 --no-create-home appuser
+RUN python -m pip uninstall -y pip && \
+    useradd --uid 10001 --no-create-home appuser
 USER 10001
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
